@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoopIt — Safe, Organized Campus Marketplace</title>
+    <!-- Fonts & Styling Libraries -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pink: '#f6a5c0', /* Extracted from brand imagery assets */
+                            pinkMuted: 'rgba(246, 165, 192, 0.15)',
+                            bgDark: '#0f0f11', /* Matches app context */
+                            surface: '#16161a',
+                            surfaceAccent: '#1d1d24',
+                            sustainGreen: '#10b981' /* Soft emerald accents for environmental circular metrics */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+        }
+        .text-glow-pink {
+            text-shadow: 0 0 20px rgba(246, 165, 192, 0.35);
+        }
+        .box-glow-pink {
+            box-shadow: 0 0 30px rgba(246, 165, 192, 0.1);
+        }
+        .triple-line-font {
+            letter-spacing: 0.12em;
+        }
+        /* Custom scrollbar behavior for premium presentation */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f11; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f6a5c0; }
+    </style>
+</head>
+<body class="text-gray-200 antialiased overflow-x-hidden selection:bg-brand-pink selection:text-black">
+
+    <!-- GLOBAL DYNAMIC STICKY NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 w-full backdrop-blur-xl bg-brand-dark/80 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo Module mapped from photo_2026-07-08_22-59-56_3.jpg -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-9 h-9 flex items-center justify-center">
+                    <!-- Custom 8-bladed pinwheel structure representation via SVG vector -->
+                    <svg class="w-8 h-8 text-brand-pink transition-transform duration-700 group-hover:rotate-180" viewBox="0 0 100 100" fill="currentColor">
+                        <path d="M50,50 L50,15 L67.5,32.5 Z" opacity="0.95"/>
+                        <path d="M50,50 L85,50 L67.5,67.5 Z" opacity="0.9"/>
+                        <path d="M50,50 L50,85 L32.5,67.5 Z" opacity="0.85"/>
+                        <path d="M50,50 L15,50 L32.5,32.5 Z" opacity="0.8"/>
+                        <path d="M50,50 L67.5,15 L85,32.5 Z" opacity="0.75"/>
+                        <path d="M50,50 L85,67.5 L67.5,85 Z" opacity="0.7"/>
+                        <path d="M50,50 L32.5,85 L15,67.5 Z" opacity="0.65"/>
+                        <path d="M50,50 L15,32.5 L32.5,15 Z" opacity="0.6"/>
+                        <circle cx="50" cy="50" r="4" fill="#0f0f11"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-lg tracking-wider text-white triple-line-font">LOOPIT</span>
+                </div>
+            </a>
+
+            <!-- Desktop Anchor Link Array Navigation -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="#problem" class="hover:text-brand-pink transition-colors">The Problem</a>
+                <a href="#solution" class="hover:text-brand-pink transition-colors">Solution</a>
+                <a href="#benefits" class="hover:text-brand-pink transition-colors">Benefits</a>
+                <a href="#safety" class="hover:text-brand-pink transition-colors">Safety</a>
+                <a href="#compare" class="hover:text-brand-pink transition-colors">Compare</a>
+            </div>
+
+            <!-- Global Target App External Route Anchor CTA -->
+            <div class="flex items-center gap-4">
+                <a href="https://stevenchaijianhau-svg.github.io/apptest/" target="_blank" rel="noopener" class="relative group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-pink to-pink-300 text-neutral-950 font-bold text-sm tracking-tight transition-transform active:scale-[0.98] shadow-[0_4px_20px_rgba(246,165,192,0.25)] hover:shadow-[0_4px_30px_rgba(246,165,192,0.4)]">
+                    <span>Launch App Version</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO CONTAINER HERO ARCHITECTURE WITH SIDE PHONE FRAME PREVIEW -->
+    <header class="relative pt-8 pb-20 md:py-32 overflow-hidden">
+        <!-- Abstract Tech Background Ambiance Grid -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-brand-pink/5 blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-brand-sustainGreen/5 blur-[150px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            
+            <!-- Left Info Content Column Block -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-pinkMuted border border-brand-pink/20 text-brand-pink text-xs font-semibold tracking-wider uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-pink animate-pulse"></span>
+                    Verified Campus Recirculation Network
+                </div>
+                
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+                    The Smarter Way to Buy & Sell <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-pink via-pink-300 to-emerald-300 text-glow-pink">Pre-Loved Items</span> on Campus
+                </h1>
+                
+                <p class="text-base sm:text-lg text-gray-400 font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    LoopIt is a trusted campus marketplace that helps university students buy and sell pre-loved products safely, affordably, and without the hassle of unorganized WhatsApp or Telegram groups. Discover thousands of products in one organized platform.
+                </p>
+
+                <!-- Embedded Micro Search Utility Simulation -->
+                <div class="max-w-xl mx-auto lg:mx-0 p-2 rounded-2xl bg-brand-surface border border-white/5 box-glow-pink flex items-center gap-2">
+                    <div class="flex items-center gap-3 pl-3 flex-1 text-gray-500">
+                        <i data-lucide="search" class="w-5 h-5 text-brand-pink/60"></i>
+                        <input type="text" readonly placeholder="Search textbooks, laptops, lab coats..." class="bg-transparent border-none text-sm text-gray-300 focus:outline-none w-full cursor-default">
+                    </div>
+                    <span class="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-[11px] font-medium text-gray-400 uppercase tracking-widest">UNIMAS HUB</span>
+                </div>
+
+                <!-- Primary Action Hub Anchor Links Array -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="https://stevenchaijianhau-svg.github.io/apptest/" target="_blank" rel="noopener" class="h-14 px-8 rounded-xl bg-white text-neutral-950 font-bold text-sm tracking-wide hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        Browse Products
+                    </a>
+                    <a href="https://stevenchaijianhau-svg.github.io/apptest/" target="_blank" rel="noopener" class="h-14 px-8 rounded-xl bg-brand-surface border border-white/10 text-white font-bold text-sm tracking-wide hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                        <span>Start Selling</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-brand-pink"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Visual Phone Device Mockup Container showcasing Screenshot 2026-07-08 233222.png configuration layout -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-pink/20 to-transparent blur-[80px] rounded-full opacity-40 max-w-sm mx-auto"></div>
+                
+                <!-- Physical Interactive Shell Frame Wrap Container -->
+                <div class="w-full max-w-[340px] aspect-[9/19.5] bg-brand-bgDark border-[10px] border-neutral-800 rounded-[44px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden relative group">
+                    
+                    <!-- Dynamic Internal Core Representation Mock Frame matching Screenshot 2026-07-08 233222.png -->
+                    <div class="w-full h-full p-4 flex flex-col justify-between overflow-y-auto hide-scrollbar pointer-events-none select-none text-left">
+                        <!-- Upper Header Unit Mock -->
+                        <div class="flex justify-between items-center pb-3 border-b border-white/5 mb-3">
+                            <div class="flex items-center gap-1.5 font-bold text-[11px] tracking-wider text-white">
+                                <svg class="w-3.5 h-3.5 text-brand-pink" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="35"/></svg>
+                                <span class="triple-line-font text-[10px]">LOOPIT</span>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center"><i data-lucide="bell" class="w-3 h-3 text-gray-400"></i></div>
+                        </div>
+
+                        <!-- Mini Micro Scroll Target Core Content Grid -->
+                        <div class="flex-1 space-y-3">
+                            <div class="w-full h-9 px-3 rounded-lg bg-brand-surface border border-white/5 flex items-center gap-2"><i data-lucide="search" class="w-3 h-3 text-gray-500"></i><span class="text-[10px] text-gray-500">Search textbooks...</span></div>
+                            
+                            <div class="flex gap-1.5 overflow-hidden">
+                                <span class="px-2.5 py-1 rounded bg-brand-pink text-neutral-950 font-bold text-[8px] uppercase tracking-wider">ALL ITEMS</span>
+                                <span class="px-2.5 py-1 rounded bg-brand-surface border border-white/5 text-gray-400 font-bold text-[8px] uppercase tracking-wider">TEXTBOOKS</span>
+                                <span class="px-2.5 py-1 rounded bg-brand-surface border border-white/5 text-gray-400 font-bold text-[8px] uppercase tracking-wider">ELECTRONICS</span>
+                            </div>
+
+                            <div class="p-2.5 rounded-lg border border-brand-pink/20 bg-brand-pink/5 flex justify-between items-center">
+                                <div class="flex flex-col"><span class="text-[8px] font-bold text-brand-pink uppercase tracking-widest">PASS IT ON. LOOPIT.</span><span class="text-[7px] text-gray-400">100% Managed Consignment</span></div>
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-pink"></i>
+                            </div>
+
+                            <!-- Dual Grid Product Visual Layout representation from Screenshot 2026-07-08 233222.png -->
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-brand-surface p-2 rounded-xl border border-white/5 space-y-1">
+                                    <div class="w-full h-16 rounded-lg bg-brand-bgDark flex items-center justify-center"><i data-lucide="laptop" class="w-4 h-4 text-neutral-700"></i></div>
+                                    <h5 class="text-[9px] font-bold text-white truncate">MacBook Air M1</h5>
+                                    <p class="text-[10px] font-extrabold text-brand-pink">RM 2,400</p>
+                                </div>
+                                <div class="bg-brand-surface p-2 rounded-xl border border-white/5 space-y-1">
+                                    <div class="w-full h-16 rounded-lg bg-brand-bgDark flex items-center justify-center"><i data-lucide="book-open" class="w-4 h-4 text-neutral-700"></i></div>
+                                    <h5 class="text-[9px] font-bold text-white truncate">Anatomy Manual</h5>
+                                    <p class="text-[10px] font-extrabold text-brand-pink">RM 120</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Navigation Bar Mock matching layout from image file asset -->
+                        <div class="pt-2 border-t border-white/5 mt-3 flex justify-between px-2 text-gray-500">
+                            <div class="flex flex-col items-center gap-0.5 text-brand-pink"><i data-lucide="compass" class="w-3.5 h-3.5"></i><span class="text-[7px] font-bold">Explore</span></div>
+                            <div class="flex flex-col items-center gap-0.5"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i><span class="text-[7px]">Consign</span></div>
+                            <div class="flex flex-col items-center gap-0.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span class="text-[7px]">My Loops</span></div>
+                            <div class="flex flex-col items-center gap-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span class="text-[7px]">Hubs</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Absolute Overlay Banner Flag referencing source asset directly -->
+                    <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-[85%] bg-brand-surfaceAccent/95 backdrop-blur border border-brand-pink/30 rounded-lg p-2 text-center text-[9px] font-medium text-white shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Visualizing layout context from <br><span class="text-brand-pink font-semibold">Screenshot 2026-07-08 233222.png</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- SECTION 2: THE PROBLEM CONTEXT HOVER BLOCKS -->
+    <section id="problem" class="py-20 bg-brand-surface/40 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-brand-pink">The Modern Campus Friction</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Why Students Need LoopIt</h2>
+                <p class="text-sm sm:text-base text-gray-400 font-light leading-relaxed">
+                    Selling through traditional messaging groups isn't designed for commerce. Every day, hundreds of new messages push product listings further down the conversation. Eventually, your item disappears before potential buyers even see it.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-brand-surface border border-white/5 space-y-4 hover:border-brand-pink/20 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="eye-off" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-base font-semibold text-white">Low Product Exposure</h4>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Listings get buried instantly in unorganized chat groups, dropping visibility metrics to zero within minutes.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-brand-surface border border-white/5 space-y-4 hover:border-brand-pink/20 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-base font-semibold text-white">Wasted Hours Reposting</h4>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Sellers must repeatedly copy, paste, and spam listings every few hours just to keep up with chatter noise.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-brand-surface border border-white/5 space-y-4 hover:border-brand-pink/20 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-neutral-500/10 flex items-center justify-center text-neutral-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-base font-semibold text-white">Scam Vulnerabilities</h4>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Unverified profiles lead to ghosting, fluid pricing manipulation, and high risks during offline meets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: OUR SOLUTION ARCHITECTURE -->
+    <section id="solution" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-xs uppercase font-extrabold tracking-widest text-brand-sustainGreen">The Recirculation Paradigm</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">One Marketplace. Endless Opportunities.</h2>
+                    <p class="text-sm sm:text-base text-gray-400 font-light leading-relaxed">
+                        LoopIt transforms the way students buy and sell across campus. No more endless scrolling. No more reposting every few hours. Just list once and let LoopIt help buyers find you automatically.
+                    </p>
+                    
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 w-5 h-5 rounded-full bg-brand-pink/10 flex items-center justify-center text-brand-pink"><i data-lucide="check" class="w-3 h-3"></i></div>
+                            <span class="text-xs sm:text-sm text-gray-300 font-medium">Organized by verified academic category nodes</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 w-5 h-5 rounded-full bg-brand-pink/10 flex items-center justify-center text-brand-pink"><i data-lucide="check" class="w-3 h-3"></i></div>
+                            <span class="text-xs sm:text-sm text-gray-300 font-medium">Fully searchable and queryable anytime</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 w-5 h-5 rounded-full bg-brand-pink/10 flex items-center justify-center text-brand-pink"><i data-lucide="check" class="w-3 h-3"></i></div>
+                            <span class="text-xs sm:text-sm text-gray-300 font-medium">Permanent indexing parameters until sold completely</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Layout Blueprint Blocks visualization -->
+                <div class="bg-gradient-to-br from-brand-surface to-brand-surfaceAccent p-8 rounded-3xl border border-white/5 space-y-4">
+                    <div class="p-4 rounded-xl bg-brand-bgDark/60 border border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="layers" class="w-4 h-4 text-brand-pink"></i>
+                            <span class="text-xs font-semibold text-white">Structured Categories</span>
+                        </div>
+                        <span class="text-[10px] text-gray-500 font-mono">No More Buried Chat Blobs</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-bgDark/60 border border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="shield" class="w-4 h-4 text-brand-sustainGreen"></i>
+                            <span class="text-xs font-semibold text-white">Verified Campus Pickup Hubs</span>
+                        </div>
+                        <span class="text-[10px] text-brand-sustainGreen font-mono">100% Safe Checkout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 & 5: DOUBLE GRID SYSTEM (SELLERS & BUYERS PREFERENCES) -->
+    <section id="benefits" class="py-20 bg-brand-surface/20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            
+            <!-- Sellers Block Header -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-pinkMuted flex items-center justify-center text-brand-pink"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
+                    <h3 class="font-display text-2xl font-bold text-white">Why Sellers Love LoopIt</h3>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Gain a professional marketplace dashboard layout built to bypass chat messaging noise.</p>
+                </div>
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="zap" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Higher Product Exposure</h5><p class="text-[11px] text-gray-400 mt-0.5">Your item stays indexed at the top of search metrics.</p></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="gauge" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Faster Liquidation Pace</h5><p class="text-[11px] text-gray-400 mt-0.5">Direct internal matching links buyers to your property instantly.</p></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="check-square" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Organized Parameters</h5><p class="text-[11px] text-gray-400 mt-0.5">Set condition matrices, photos, and exact asset pricing once.</p></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="user-check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Verified Profiles</h5><p class="text-[11px] text-gray-400 mt-0.5">Deal exclusively with verified students matching university domains.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-white/5">
+
+            <!-- Buyers Block Header -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-sustainGreen/10 flex items-center justify-center text-brand-sustainGreen"><i data-lucide="heart" class="w-4 h-4"></i></div>
+                    <h3 class="font-display text-2xl font-bold text-white">Why Buyers Love LoopIt</h3>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">Tuition fees, accommodation, and text data are expensive. Save more by circulating within your campus bounds.</p>
+                </div>
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="dollar-sign" class="w-4 h-4 text-brand-sustainGreen shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Drastically Lower Costs</h5><p class="text-[11px] text-gray-400 mt-0.5">Acquire pristine gear at a fraction of standard retail rates.</p></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-brand-sustainGreen shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Audited Quality Passes</h5><p class="text-[11px] text-gray-400 mt-0.5">Items pass platform inspections prior to handover loops.</p></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-sustainGreen shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Zero Logistics Fees</h5><p class="text-[11px] text-gray-400 mt-0.5">Pick up items at localized designated campus lockers instantly.</p></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-brand-surface border border-white/5 flex gap-3">
+                        <i data-lucide="sliders" class="w-4 h-4 text-brand-sustainGreen shrink-0 mt-0.5"></i>
+                        <div><h5 class="text-xs font-bold text-white">Instant Query Discovery</h5><p class="text-[11px] text-gray-400 mt-0.5">Filter by course modules, years, or localized campus blocks.</p></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6: SAFETY ASSURANCE GRID SECTION -->
+    <section id="safety" class="py-20 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-pink/5 blur-[100px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12 relative z-10">
+            <div class="max-w-xl mx-auto space-y-3">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-brand-pink">Inherent Operational Hardening</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Shop With Confidence</h2>
+                <p class="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">Unlike traditional unstructured forums, LoopIt acts as an automated campus escrow layer prioritizing absolute security variables.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 text-left max-w-4xl mx-auto">
+                <div class="p-4 rounded-xl bg-brand-surface/60 border border-white/5 flex items-center gap-3">
+                    <i data-lucide="lock" class="w-4 h-4 text-brand-pink"></i>
+                    <span class="text-xs font-medium text-white">Transparent Fixed Pricing</span>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface/60 border border-white/5 flex items-center gap-3">
+                    <i data-lucide="eye" class="w-4 h-4 text-brand-pink"></i>
+                    <span class="text-xs font-medium text-white">No Fluid Hidden Ledger Charges</span>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface/60 border border-white/5 flex items-center gap-3">
+                    <i data-lucide="user-check" class="w-4 h-4 text-brand-pink"></i>
+                    <span class="text-xs font-medium text-white">100% Student Verified Domains</span>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface/60 border border-white/5 flex items-center gap-3">
+                    <i data-lucide="map-pinned" class="w-4 h-4 text-brand-pink"></i>
+                    <span class="text-xs font-medium text-white">Localized Safe Campus Hubs</span>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface/60 border border-white/5 flex items-center gap-3">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-brand-pink"></i>
+                    <span class="text-xs font-medium text-white">Proactive Scam Intervention Layout</span>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-surface/60 border border-white/5 flex items-center gap-3">
+                    <i data-lucide="file-check" class="w-4 h-4 text-brand-pink"></i>
+                    <span class="text-xs font-medium text-white">Managed Consignment Audits</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: MATRIX COMPARISON INFOGRAPHIC MATRIX TABLE -->
+    <section id="compare" class="py-20 bg-brand-surface/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center space-y-3 mb-12">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-brand-sustainGreen">Competitive Audit Analysis</span>
+                <h2 class="font-display text-3xl font-bold text-white tracking-tight">Setting New Platform Standards</h2>
+            </div>
+
+            <!-- Responsive Scrolling Table Architecture Wrapper -->
+            <div class="max-w-4xl mx-auto overflow-x-auto rounded-2xl border border-white/5 bg-brand-surface">
+                <table class="w-full text-left border-collapse min-w-[500px]">
+                    <thead>
+                        <tr class="border-b border-white/5 bg-white/[0.02] text-[11px] font-bold tracking-wider text-gray-400 uppercase">
+                            <th class="p-4 sm:p-5">Platform Vectors</th>
+                            <th class="p-4 sm:p-5 text-brand-pink">LoopIt</th>
+                            <th class="p-4 sm:p-5">FB Marketplace</th>
+                            <th class="p-4 sm:p-5">Carousell</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-xs text-gray-300 divide-y divide-white/5">
+                        <tr>
+                            <td class="p-4 sm:p-5 font-medium text-white">Campus Community Isolation</td>
+                            <td class="p-4 sm:p-5 text-brand-pink"><i data-lucide="check-circle" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-gray-600"><i data-lucide="x" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-gray-600"><i data-lucide="x" class="w-4 h-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-medium text-white">Organized Query Searchability</td>
+                            <td class="p-4 sm:p-5 text-brand-pink"><i data-lucide="check-circle" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-brand-pink"><i data-lucide="check-circle" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-brand-pink"><i data-lucide="check-circle" class="w-4 h-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-medium text-white">Transparent Non-Variable Pricing</td>
+                            <td class="p-4 sm:p-5 text-brand-pink"><i data-lucide="check-circle" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-gray-600"><i data-lucide="x" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-gray-600"><i data-lucide="x" class="w-4 h-4"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-medium text-white">Integrated Audit Verification</td>
+                            <td class="p-4 sm:p-5 text-brand-pink"><i data-lucide="check-circle" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-amber-500/70"><i data-lucide="alert-circle" class="w-4 h-4"></i></td>
+                            <td class="p-4 sm:p-5 text-amber-500/70"><i data-lucide="alert-circle" class="w-4 h-4"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: SOCIAL PROOF VERIFIED CAMPUS TESTIMONIALS -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center space-y-3 mb-16">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-brand-pink">Real Student Metrics</span>
+                <h2 class="font-display text-3xl font-bold text-white tracking-tight">Validated by Campus Peer Groups</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial Item 1 -->
+                <div class="p-6 rounded-2xl bg-brand-surface border border-white/5 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex text-brand-pink gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></div>
+                        <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">"I sold my old calculator within two days. Before LoopIt, I kept reposting it in WhatsApp groups with zero response."</p>
+                    </div>
+                    <div class="border-t border-white/5 pt-4"><p class="text-xs font-bold text-white">Aiman</p><p class="text-[10px] text-gray-500 mt-0.5">UNIMAS Student Profile</p></div>
+                </div>
+
+                <!-- Testimonial Item 2 -->
+                <div class="p-6 rounded-2xl bg-brand-surface border border-white/5 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex text-brand-pink gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></div>
+                        <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">"Buying second-hand textbooks saved me over RM300 this semester. The physical campus hub pickup process was smooth."</p>
+                    </div>
+                    <div class="border-t border-white/5 pt-4"><p class="text-xs font-bold text-white">Sarah</p><p class="text-[10px] text-gray-500 mt-0.5">Business Academic Complex</p></div>
+                </div>
+
+                <!-- Testimonial Item 3 -->
+                <div class="p-6 rounded-2xl bg-brand-surface border border-white/5 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex text-brand-pink gap-0.5"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></div>
+                        <p class="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">"Everything is much easier to find compared to Telegram groups. The UI search filters and categorizations actually save time."</p>
+                    </div>
+                    <div class="border-t border-white/5 pt-4"><p class="text-xs font-bold text-white">Daniel</p><p class="text-[10px] text-gray-500 mt-0.5">Engineering Department Block</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: HIGH IMPRESSION PLATFORM ACQUISITION TERMINAL CTA BANNER -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="relative rounded-[32px] overflow-hidden bg-gradient-to-br from-brand-surface to-[#1e141a] border border-brand-pink/20 p-8 sm:p-12 md:p-16 text-center space-y-8 box-glow-pink">
+            <div class="absolute inset-0 opacity-[0.02] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+            
+            <div class="max-w-2xl mx-auto space-y-4">
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                    Ready to Give Your Pre-Loved Items a Second Life?
+                </h2>
+                <p class="text-xs sm:text-sm md:text-base text-gray-400 font-light max-w-lg mx-auto">
+                    Join thousands of campus peers optimizing their asset loops today. Skip the telegram group noise completely.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://stevenchaijianhau-svg.github.io/apptest/" target="_blank" rel="noopener" class="h-14 px-8 rounded-xl bg-brand-pink text-neutral-950 font-bold text-sm tracking-wide hover:bg-pink-300 transition-all flex items-center justify-center gap-2 shadow-xl">
+                    <span>Start Selling Today</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="https://stevenchaijianhau-svg.github.io/apptest/" target="_blank" rel="noopener" class="h-14 px-8 rounded-xl bg-white/5 border border-white/10 text-white font-bold text-sm tracking-wide hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-brand-pink"></i>
+                    <span>Browse Marketplace</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRADITIONAL BRAND COMPLIANCE STRUCTURAL FOOTER -->
+    <footer class="bg-brand-bgDark border-t border-white/5 py-12 text-xs text-gray-500 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-4">
+            
+            <div class="md:col-span-4 space-y-4">
+                <div class="flex items-center gap-2 font-display font-bold text-white text-base tracking-widest triple-line-font">
+                    <!-- Brand asset logo footprint component matching photo_2026-07-08_22-59-56_3.jpg -->
+                    <svg class="w-5 h-5 text-brand-pink" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="35"/></svg>
+                    <span>LOOPIT</span>
+                </div>
+                <p class="text-gray-400 font-light leading-relaxed max-w-xs">Making campus buying and selling simpler, safer, and smarter for modern university networks.</p>
+                <div class="text-[10px] text-gray-600 space-y-1">
+                    <p>Referenced Interface Context: <span class="text-gray-500 font-mono">Screenshot 2026-07-08 233222.png</span></p>
+                    <p>Referenced Logo Guideline: <span class="text-gray-500 font-mono">photo_2026-07-08_22-59-56_3.jpg</span></p>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <h5 class="font-bold text-white uppercase tracking-wider text-[10px]">Platform Navigation</h5>
+                <div class="flex flex-col gap-2 font-medium text-gray-400">
+                    <a href="#" class="hover:text-brand-pink transition-colors">Home Landing</a>
+                    <a href="#problem" class="hover:text-brand-pink transition-colors">About Mandate</a>
+                    <a href="https://stevenchaijianhau-svg.github.io/apptest/" target="_blank" rel="noopener" class="hover:text-brand-pink transition-colors">Marketplace Live Feed</a>
+                    <a href="#compare" class="hover:text-brand-pink transition-colors">How It Connects</a>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <h5 class="font-bold text-white uppercase tracking-wider text-[10px]">Legal Infrastructure</h5>
+                <div class="flex flex-col gap-2 font-medium text-gray-400">
+                    <a href="#" class="hover:text-brand-pink transition-colors">Privacy Charter</a>
+                    <a href="#" class="hover:text-brand-pink transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-brand-pink transition-colors">Consignment Escrow Rules</a>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 space-y-3">
+                <h5 class="font-bold text-white uppercase tracking-wider text-[10px]">Follow Network</h5>
+                <div class="flex gap-3 text-gray-400">
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center hover:text-brand-pink hover:bg-white/10 transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center hover:text-brand-pink hover:bg-white/10 transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center hover:text-brand-pink hover:bg-white/10 transition-all"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 mt-8 pt-6 text-center font-mono text-[10px] text-gray-600">
+            © 2026 LoopIt Marketplace Network. Fully formatted. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Mount vector nodes across layout fields cleanly
+        lucide.createIcons();
+    </script>
+</body>
+</html>
